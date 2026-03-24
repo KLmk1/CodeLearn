@@ -1,0 +1,124 @@
+/* ===== BADGES ===== */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-easy,
+.badge-badge-easy {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.badge-medium,
+.badge-badge-medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.badge-hard,
+.badge-badge-hard {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* ===== TOPIC BADGES ===== */
+.badge-topic {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+}
+
+.badge-topic-math {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+}
+
+.badge-topic-strings {
+    background: rgba(236, 72, 153, 0.15);
+    color: #f472b6;
+}
+
+.badge-topic-arrays {
+    background: rgba(14, 165, 233, 0.15);
+    color: #38bdf8;
+}
+
+.badge-topic-sorting {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+}
+
+.badge-topic-dp {
+    background: rgba(20, 184, 166, 0.15);
+    color: #2dd4bf;
+}
+
+.badge-topic-graphs {
+    background: rgba(251, 146, 60, 0.15);
+    color: #fb923c;
+}
+
+.badge-topic-other {
+    background: rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
+}
+
+.badge-topic-custom {
+    background: rgba(100, 116, 139, 0.15);
+    color: #94a3b8;
+}
+
+/* ===== STATUS BADGES ===== */
+.status-badge,
+.status-badge-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge-sm {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.status-ok {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.status-wa {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.status-tle {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status-re {
+    background: rgba(168, 85, 247, 0.15);
+    color: #a855f7;
+}
+
+.status-ce {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.status-ml {
+    background: rgba(236, 72, 153, 0.15);
+    color: #ec4899;
+}
+
+.status-pending {
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+}

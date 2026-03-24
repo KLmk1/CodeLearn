@@ -1,0 +1,4 @@
+email,name,password,group
+student@test.com,Alex Smirnov,student123,Basic Group
+maria@test.com,Maria Ivanova,student123,Basic Group
+dmitry@test.com,Dmitry Kozlov,student123,Advanced Group

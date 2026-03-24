@@ -1,0 +1,109 @@
+.leaderboard-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.leaderboard-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.leaderboard-rank {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(168, 85, 247, 0.9));
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.18);
+}
+
+.leaderboard-rank-value {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: white;
+}
+
+.leaderboard-student {
+    min-width: 0;
+    display: grid;
+    gap: 0.25rem;
+}
+
+.leaderboard-student-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-student-login {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-score {
+    display: grid;
+    justify-items: end;
+    gap: 0.18rem;
+}
+
+.leaderboard-score-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-hover);
+    white-space: nowrap;
+}
+
+.leaderboard-score-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+.leaderboard-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.leaderboard-meta-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .leaderboard-item {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: flex-start;
+    }
+
+    .leaderboard-score,
+    .leaderboard-meta {
+        grid-column: 2;
+        justify-items: start;
+        justify-content: flex-start;
+    }
+
+    .leaderboard-score-label {
+        text-align: left;
+    }
+}

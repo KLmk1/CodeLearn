@@ -1,0 +1,224 @@
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-card-hover: #ffffff;
+    --bg-glass: rgba(0, 0, 0, 0.03);
+    --bg-glass-hover: rgba(0, 0, 0, 0.05);
+    --border-glass: rgba(0, 0, 0, 0.08);
+    --border-glass-hover: rgba(0, 0, 0, 0.15);
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-glow: rgba(79, 70, 229, 0.15);
+    --accent-light: rgba(79, 70, 229, 0.1);
+
+    --success: #16a34a;
+    --success-bg: rgba(22, 163, 74, 0.1);
+    --error: #dc2626;
+    --error-bg: rgba(220, 38, 38, 0.1);
+    --warning: #d97706;
+    --warning-bg: rgba(217, 119, 6, 0.1);
+    --info: #2563eb;
+    --info-bg: rgba(37, 99, 235, 0.1);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-glow: 0 0 20px var(--accent-glow);
+}
+
+/* ===== Light theme hardcoded overrides ===== */
+
+/* Navbar */
+[data-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Body background gradients */
+[data-theme="light"] body {
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+/* Auth page background */
+[data-theme="light"] .auth-page {
+    background-image:
+        radial-gradient(ellipse at 30% 40%, rgba(79, 70, 229, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+}
+
+/* Editor toolbar & actions (solve page) */
+[data-theme="light"] .editor-toolbar,
+[data-theme="light"] .editor-actions {
+    background: rgba(248, 250, 252, 0.9);
+}
+
+/* Submissions table thead */
+[data-theme="light"] .submissions-table thead {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .submissions-table td {
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .submissions-table tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* Dashboard list item borders */
+[data-theme="light"] .dashboard-list-item {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Solve page test label */
+[data-theme="light"] .test-label {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+/* Create problem test cards */
+[data-theme="light"] .test-card {
+    background: rgba(0, 0, 0, 0.01);
+}
+
+[data-theme="light"] .test-card-header {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* Contest, group, student cards — hardcoded rgba(255,255,255) backgrounds */
+[data-theme="light"] .contest-flow-item,
+[data-theme="light"] .contest-subsection,
+[data-theme="light"] .contest-imported-item,
+[data-theme="light"] .contest-problem-option,
+[data-theme="light"] .contest-assign-window,
+[data-theme="light"] .contest-assign-item,
+[data-theme="light"] .creation-context-item,
+[data-theme="light"] .leaderboard-item,
+[data-theme="light"] .student-summary-metrics div {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Contest scoreboard */
+[data-theme="light"] .contest-scoreboard-table th,
+[data-theme="light"] .contest-scoreboard-table td {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Student search input */
+[data-theme="light"] .students-search-input-wrap {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Student import panel */
+[data-theme="light"] .students-import-panel {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(255, 255, 255, 0.6));
+    border-color: rgba(52, 211, 153, 0.15);
+}
+
+/* Student search panel */
+[data-theme="light"] .students-search-panel {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.06), rgba(255, 255, 255, 0.6));
+    border-color: rgba(99, 102, 241, 0.12);
+}
+
+/* Student group option */
+[data-theme="light"] .students-import-group-option {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Contest problems selector */
+[data-theme="light"] .contest-problems-selector {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Group student item borders */
+[data-theme="light"] .group-student-item {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Student account card borders */
+[data-theme="light"] .student-account-login {
+    background: rgba(79, 70, 229, 0.08);
+    border-color: rgba(99, 102, 241, 0.15);
+    color: #4338ca;
+}
+
+/* Toolbar pills */
+[data-theme="light"] .students-toolbar-pill {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Contest status chips — keep visible in light */
+[data-theme="light"] .contest-status-chip-scheduled {
+    background: rgba(250, 204, 21, 0.12);
+    color: #a16207;
+}
+
+[data-theme="light"] .contest-status-chip-active {
+    background: rgba(74, 222, 128, 0.12);
+    color: #15803d;
+}
+
+[data-theme="light"] .contest-status-chip-finished {
+    background: rgba(148, 163, 184, 0.15);
+    color: #475569;
+}
+
+[data-theme="light"] .contest-card {
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Student problem pills */
+[data-theme="light"] .student-problem-pill {
+    border-color: rgba(0, 0, 0, 0.08);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* Danger buttons (Logout, Delete, etc.) in light theme */
+[data-theme="light"] .btn-danger {
+    background: linear-gradient(135deg, var(--error), #dc2626);
+    color: white;
+    border: none;
+}
+
+[data-theme="light"] .btn-danger:hover:not(:disabled) {
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Mobile menu in light theme */
+@media (max-width: 768px) {
+    [data-theme="light"] .navbar-menu {
+        background: #f8fafc;
+        background-image:
+            radial-gradient(ellipse at 20% 50%, rgba(79, 70, 229, 0.04) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+    }
+
+    [data-theme="light"] .nav-link {
+        background: rgba(0, 0, 0, 0.02);
+        border-color: rgba(0, 0, 0, 0.06);
+        color: var(--text-primary);
+    }
+
+    [data-theme="light"] .nav-link:hover {
+        background: rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="light"] .nav-link.active {
+        background: rgba(79, 70, 229, 0.08);
+        border-color: var(--accent);
+    }
+}

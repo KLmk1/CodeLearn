@@ -1,0 +1,104 @@
+/* ===== SOLVE PAGE ===== */
+.solve-page {
+    margin: -2rem;
+    margin-top: calc(-1 * var(--navbar-height) - 2rem);
+    padding-top: var(--navbar-height);
+    min-height: 100vh;
+}
+
+.solve-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+.solve-statement {
+    padding: 1.5rem;
+    border-right: 1px solid var(--border-glass);
+}
+
+.statement-header {
+    margin-bottom: 1.5rem;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    transition: color var(--transition);
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.statement-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.problem-meta {
+    display: flex;
+    gap: 1rem;
+}
+
+.meta-item {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.statement-body {
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.statement-body h3 {
+    color: var(--text-primary);
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.statement-body p {
+    margin-bottom: 0.5rem;
+}
+
+/* Sample Tests */
+.sample-tests {
+    margin-top: 1.5rem;
+}
+
+.sample-tests h3 {
+    margin-bottom: 1rem;
+}
+
+.sample-test {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.test-block {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.test-label {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.test-block pre {
+    padding: 0.75rem;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    color: var(--text-primary);
+}

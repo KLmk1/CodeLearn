@@ -1,0 +1,73 @@
+/* ===== SUBMISSIONS TABLE ===== */
+.submissions-table-wrapper {
+    overflow-x: auto;
+}
+
+.submissions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+}
+
+.submissions-table thead {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.submissions-table th {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-glass);
+    white-space: nowrap;
+}
+
+.submissions-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 0.9rem;
+}
+
+.submission-row {
+    transition: background var(--transition);
+}
+
+.submission-row:hover {
+    background: var(--bg-glass-hover);
+}
+
+.sub-id {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.sub-problem-link {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.sub-problem-link:hover {
+    color: var(--accent);
+}
+
+.sub-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.lang-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}

@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: codelearn-postgres
+    environment:
+      POSTGRES_DB: codelearn
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - codelearn-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d codelearn"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: codelearn-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      API_PREFIX: /api
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/codelearn
+      DATABASE_SSL: "false"
+      DATABASE_POOL_MAX: 10
+      JWT_SECRET: super-secret-jwt-key-replace-in-prod
+      JWT_EXPIRES_IN: 7d
+      CORS_ORIGIN: http://localhost
+      BODY_LIMIT: 10mb
+      TEACHER_EMAIL: teacher@test.com
+      TEACHER_PASSWORD: teacher123
+      TEACHER_NAME: Demo Teacher
+      DEFAULT_STUDENT_PASSWORD: student123
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  judger:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.judger
+    container_name: codelearn-judger
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/codelearn
+      DATABASE_SSL: "false"
+      DATABASE_POOL_MAX: 5
+      JWT_SECRET: super-secret-jwt-key-replace-in-prod
+      JWT_EXPIRES_IN: 7d
+      JUDGE_CONCURRENCY: 2
+      JUDGE_POLL_INTERVAL_MS: 1000
+      JUDGE_JOB_LOCK_TIMEOUT_MS: 300000
+      JUDGE_RETRY_DELAY_MS: 5000
+      JUDGE_COMPILE_TIMEOUT_MS: 10000
+      JUDGE_OUTPUT_LIMIT_BYTES: 262144
+      JUDGE_WORK_DIR: /tmp/judge
+      JUDGE_CPP_COMPILER: g++
+      JUDGE_CPP_FLAGS: "-std=c++20,-O2"
+      JUDGE_PYTHON_COMMAND: python3
+      JUDGE_PYTHON_ARGS: "-I,-B"
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: codelearn-nginx
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+
+volumes:
+  codelearn-postgres-data:

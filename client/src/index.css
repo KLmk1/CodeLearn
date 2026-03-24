@@ -1,0 +1,35 @@
+/* ===== CodeLearn Design System ===== */
+
+@import './styles/variables.css';
+@import './styles/animations.css';
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/glass.css';
+@import './styles/buttons.css';
+@import './styles/forms.css';
+@import './styles/alerts.css';
+@import './styles/badges.css';
+@import './styles/modal.css';
+@import './styles/loaders.css';
+@import './styles/state.css';
+@import './styles/navbar.css';
+@import './styles/responsive-nav.css';
+@import './styles/headers.css';
+@import './styles/filters.css';
+@import './styles/auth.css';
+@import './styles/auth-social.css';
+@import './styles/problems.css';
+@import './styles/solve.css';
+@import './styles/solve-editor.css';
+@import './styles/submissions-table.css';
+@import './styles/profile.css';
+@import './styles/groups.css';
+@import './styles/students.css';
+@import './styles/group-students.css';
+@import './styles/group-details-extra.css';
+@import './styles/dashboard.css';
+@import './styles/create-problem.css';
+@import './styles/contest-create.css';
+@import './styles/not-found.css';
+@import './styles/responsive.css';
+@import './styles/light-theme.css';
