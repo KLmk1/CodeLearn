@@ -11,11 +11,16 @@ function buildCorsOptions() {
   return {
     credentials: true,
     origin(origin, callback) {
-      if (!origin || env.corsOrigins.includes('*') || env.corsOrigins.includes(origin)) {
+      // Normalize origin and allowed origins by removing trailing slashes for comparison
+      const normalizedOrigin = origin ? origin.replace(/\/$/, '') : null;
+      const allowedOrigins = env.corsOrigins.map(o => o.replace(/\/$/, ''));
+
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(normalizedOrigin)) {
         callback(null, true);
         return;
       }
 
+      console.error(`[CORS Error] Origin "${origin}" is not allowed. Allowed origins: ${env.corsOrigins.join(', ')}`);
       callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
   };

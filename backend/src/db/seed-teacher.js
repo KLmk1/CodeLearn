@@ -1,3 +1,6 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { pool } from './pool.js';
 import {
   findUserByEmail,
@@ -8,6 +11,8 @@ import {
 } from '../modules/auth/auth.repository.js';
 import { hashPassword } from '../utils/password.js';
 
+const currentFilePath = fileURLToPath(import.meta.url);
+
 function getSeedConfig() {
   return {
     email: normalizeEmail(process.env.TEACHER_EMAIL ?? 'teacher@test.com'),
@@ -16,7 +21,49 @@ function getSeedConfig() {
   };
 }
 
-async function main() {
+async function upsertTeacher(config, client) {
+  const existingUser = await findUserByEmail(config.email, client);
+
+  if (existingUser) {
+    if (!['teacher', 'admin'].includes(existingUser.role)) {
+      throw new Error(
+        `User ${config.email} already exists with role "${existingUser.role}" and cannot be reseeded as teacher`,
+      );
+    }
+
+    const userRecord = await updateUserCredentials(
+      {
+        id: existingUser.id,
+        passwordHash: config.passwordHash,
+        name: config.name,
+        role: existingUser.role === 'admin' ? 'admin' : 'teacher',
+      },
+      client,
+    );
+
+    return {
+      action: 'updated',
+      userRecord,
+    };
+  }
+
+  const userRecord = await insertUser(
+    {
+      email: config.email,
+      passwordHash: config.passwordHash,
+      name: config.name,
+      role: 'teacher',
+    },
+    client,
+  );
+
+  return {
+    action: 'created',
+    userRecord,
+  };
+}
+
+export async function ensureTeacherAccount({ resetExistingPassword = false } = {}) {
   const config = getSeedConfig();
 
   if (!config.name) {
@@ -34,55 +81,65 @@ async function main() {
     await client.query('BEGIN');
 
     const existingUser = await findUserByEmail(config.email, client);
-    let userRecord;
-    let action;
 
-    if (existingUser) {
-      if (!['teacher', 'admin'].includes(existingUser.role)) {
-        throw new Error(
-          `User ${config.email} already exists with role "${existingUser.role}" and cannot be reseeded as teacher`,
-        );
-      }
+    if (existingUser && !['teacher', 'admin'].includes(existingUser.role)) {
+      throw new Error(
+        `User ${config.email} already exists with role "${existingUser.role}" and cannot be reseeded as teacher`,
+      );
+    }
 
-      userRecord = await updateUserCredentials(
+    const shouldCreateTeacher = !existingUser;
+
+    let action = 'skipped';
+    let userRecord = existingUser;
+
+    if (shouldCreateTeacher || resetExistingPassword) {
+      const result = await upsertTeacher(
         {
-          id: existingUser.id,
+          ...config,
           passwordHash,
-          name: config.name,
-          role: existingUser.role === 'admin' ? 'admin' : 'teacher',
         },
         client,
       );
-      action = 'updated';
-    } else {
-      userRecord = await insertUser(
-        {
-          email: config.email,
-          passwordHash,
-          name: config.name,
-          role: 'teacher',
-        },
-        client,
-      );
-      action = 'created';
+
+      action = result.action;
+      userRecord = result.userRecord;
     }
 
     await client.query('COMMIT');
 
     const user = serializeUser(userRecord);
     console.log(`[seed:teacher] ${action} ${user.email} (${user.role})`);
-    console.log(`[seed:teacher] login: ${config.email} / ${config.password}`);
+
+    if (action !== 'skipped') {
+      console.log(`[seed:teacher] login: ${config.email} / ${config.password}`);
+    }
+
+    return {
+      action,
+      user,
+      login: config.email,
+    };
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;
   } finally {
     client.release();
+  }
+}
+
+async function main() {
+  try {
+    await ensureTeacherAccount({ resetExistingPassword: true });
+  } finally {
     await pool.end();
   }
 }
 
-main().catch(async (error) => {
-  console.error('[seed:teacher] failed', error);
-  await pool.end();
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === currentFilePath) {
+  main().catch(async (error) => {
+    console.error('[seed:teacher] failed', error);
+    await pool.end();
+    process.exit(1);
+  });
+}

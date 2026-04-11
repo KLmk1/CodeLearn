@@ -5,9 +5,7 @@ services:
     environment:
       POSTGRES_DB: codelearn
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - codelearn-postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -29,17 +27,17 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       API_PREFIX: /api
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/codelearn
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/codelearn
       DATABASE_SSL: "false"
       DATABASE_POOL_MAX: 10
-      JWT_SECRET: super-secret-jwt-key-replace-in-prod
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN: 7d
-      CORS_ORIGIN: http://localhost
+      CORS_ORIGIN: ${CORS_ORIGIN}
       BODY_LIMIT: 10mb
-      TEACHER_EMAIL: teacher@test.com
-      TEACHER_PASSWORD: teacher123
-      TEACHER_NAME: Demo Teacher
-      DEFAULT_STUDENT_PASSWORD: student123
+      TEACHER_EMAIL: ${TEACHER_EMAIL:-teacher@test.com}
+      TEACHER_PASSWORD: ${TEACHER_PASSWORD:-teacher123}
+      TEACHER_NAME: ${TEACHER_NAME:-Demo Teacher}
+      DEFAULT_STUDENT_PASSWORD: ${DEFAULT_STUDENT_PASSWORD:-student123}
     expose:
       - "3000"
     restart: unless-stopped
@@ -54,10 +52,10 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/codelearn
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/codelearn
       DATABASE_SSL: "false"
       DATABASE_POOL_MAX: 5
-      JWT_SECRET: super-secret-jwt-key-replace-in-prod
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN: 7d
       JUDGE_CONCURRENCY: 2
       JUDGE_POLL_INTERVAL_MS: 1000
@@ -74,15 +72,13 @@ services:
 
   nginx:
     build:
-      context: ./client
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: nginx/Dockerfile
     container_name: codelearn-nginx
     depends_on:
       - backend
     ports:
       - "80:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     restart: unless-stopped
 
 volumes:

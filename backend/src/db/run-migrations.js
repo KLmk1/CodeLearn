@@ -81,9 +81,8 @@ async function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === currentFilePath) {
-  main().catch(async (error) => {
+  main().catch((error) => {
     console.error('[migrate] failed', error);
-    await pool.end();
     process.exit(1);
   });
 }

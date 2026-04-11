@@ -2,6 +2,7 @@ import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { pool } from './db/pool.js';
 import { runPendingMigrations } from './db/run-migrations.js';
+import { ensureTeacherAccount } from './db/seed-teacher.js';
 
 let server = null;
 
@@ -22,6 +23,7 @@ function shutdown(signal) {
 
 async function main() {
   await runPendingMigrations();
+  await ensureTeacherAccount();
 
   const app = createApp();
   server = app.listen(env.port, env.host, () => {
